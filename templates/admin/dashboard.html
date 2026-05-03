@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin — Next Level Gaming</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --neon-cyan: #00f5ff;
+      --neon-purple: #bf00ff;
+      --neon-green: #00ff88;
+      --dark-bg: #030712;
+      --dark-card: #0a0f1e;
+      --dark-border: #1a2035;
+      --text-primary: #e8eaf6;
+      --text-muted: #7986cb;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Rajdhani', sans-serif;
+      background: var(--dark-bg);
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-image:
+        linear-gradient(rgba(0,245,255,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,245,255,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    .login-box {
+      background: var(--dark-card);
+      border: 1px solid var(--dark-border);
+      width: 420px;
+      position: relative;
+      overflow: hidden;
+    }
+    .login-box::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple));
+    }
+    .login-header {
+      padding: 2rem 2.5rem 1.5rem;
+      border-bottom: 1px solid var(--dark-border);
+      text-align: center;
+    }
+    .login-logo {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1rem;
+      font-weight: 900;
+      color: var(--neon-cyan);
+      text-shadow: 0 0 20px rgba(0,245,255,0.5);
+      display: block;
+      margin-bottom: 0.4rem;
+    }
+    .login-logo span { color: var(--neon-purple); }
+    .login-tag {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+    .login-body { padding: 2rem 2.5rem; }
+    .form-group { margin-bottom: 1.25rem; }
+    .form-label {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.62rem;
+      letter-spacing: 0.2em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 7px;
+    }
+    .form-input {
+      width: 100%;
+      padding: 11px 14px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--dark-border);
+      color: var(--text-primary);
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.3s;
+    }
+    .form-input:focus { border-color: var(--neon-cyan); }
+    .form-input::placeholder { color: rgba(255,255,255,0.15); }
+    .error-msg {
+      background: rgba(255,50,50,0.08);
+      border: 1px solid rgba(255,50,50,0.3);
+      color: #ff6b6b;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      padding: 10px 14px;
+      margin-bottom: 1.25rem;
+    }
+    .btn-login {
+      width: 100%;
+      padding: 13px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple));
+      color: #000;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.3s;
+    }
+    .btn-login:hover { transform: translateY(-2px); box-shadow: 0 6px 25px rgba(0,245,255,0.35); }
+    .back-link {
+      display: block;
+      text-align: center;
+      margin-top: 1.25rem;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.62rem;
+      letter-spacing: 0.15em;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .back-link:hover { color: var(--neon-cyan); }
+  </style>
+</head>
+<body>
+  <div class="login-box">
+    <div class="login-header">
+      <span class="login-logo">NEXT<span>LEVEL</span> GAMING</span>
+      <span class="login-tag">// accès administration</span>
+    </div>
+    <div class="login-body">
+      {% if error %}
+      <div class="error-msg">⚠ {{ error }}</div>
+      {% endif %}
+      <form method="POST">
+        <div class="form-group">
+          <label class="form-label">Identifiant</label>
+          <input type="text" name="username" class="form-input" placeholder="admin" autofocus>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Mot de passe</label>
+          <input type="password" name="password" class="form-input" placeholder="••••••••">
+        </div>
+        <button type="submit" class="btn-login">▶ Connexion</button>
+      </form>
+      <a href="/" class="back-link">← Retour au site</a>
+    </div>
+  </div>
+</body>
+</html>

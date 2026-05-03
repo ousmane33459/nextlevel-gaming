@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Next Level Gaming — Plateforme Esport</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<!-- MODAL PAIEMENT -->
+<div class="modal-overlay" id="modalPaiement">
+  <div class="modal-box">
+
+    <div class="modal-header">
+      <div class="modal-title">CHOISIR LE MODE DE PAIEMENT</div>
+      <button class="modal-close" onclick="fermerModal()">✕</button>
+    </div>
+
+    <div class="modal-recap" id="modalRecap">
+      <!-- rempli par JS -->
+    </div>
+
+    <div class="modal-body">
+      <p class="modal-instruction">
+        Sélectionne ton mode de paiement. Après le paiement, envoie ta capture d'écran sur WhatsApp pour confirmer ta place.
+      </p>
+
+      <div class="pay-options">
+
+        <!-- WAVE -->
+        <button class="pay-option wave-option" id="btnWave" onclick="payerWave()">
+          <div class="pay-option-icon">〰</div>
+          <div class="pay-option-info">
+            <div class="pay-option-name">WAVE</div>
+            <div class="pay-option-num" id="waveNum"></div>
+          </div>
+          <div class="pay-option-arrow">→</div>
+        </button>
+
+        <!-- ORANGE MONEY -->
+        <button class="pay-option om-option" id="btnOM" onclick="payerOrangeMoney()">
+          <div class="pay-option-icon">◉</div>
+          <div class="pay-option-info">
+            <div class="pay-option-name">ORANGE MONEY</div>
+            <div class="pay-option-num" id="omNum"></div>
+          </div>
+          <div class="pay-option-arrow">→</div>
+        </button>
+
+      </div>
+
+      <!-- ETAPES -->
+      <div class="pay-steps-mini">
+        <div class="psm-item">
+          <span class="psm-num">1</span>
+          <span class="psm-text">Clique sur Wave ou Orange Money</span>
+        </div>
+        <div class="psm-item">
+          <span class="psm-num">2</span>
+          <span class="psm-text">Envoie la mise au numéro indiqué</span>
+        </div>
+        <div class="psm-item">
+          <span class="psm-num">3</span>
+          <span class="psm-text">Envoie ta capture d'écran sur WhatsApp</span>
+        </div>
+      </div>
+
+      <!-- BOUTON WHATSAPP FINAL -->
+      <button class="btn-wa-confirm" id="btnWaConfirm" style="display:none" onclick="confirmerWhatsapp()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="white" style="flex-shrink:0">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+        J'ai payé — Envoyer ma capture sur WhatsApp
+      </button>
+
+    </div>
+  </div>
+</div>
+<body>
+
+  <div class="grid-bg"></div>
+
+  <!-- NAV -->
+  <nav>
+    <a class="nav-logo" href="#">NEXT<span>LEVEL</span> GAMING</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#tournois">Tournois</a></li>
+      <li><a href="#classement">Classement</a></li>
+      <li><a href="#regles">Règles</a></li>
+      <li><a href="#apropos">À Propos</a></li>
+      <li><a href="#inscription" class="nav-cta">S'inscrire</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-glow"></div>
+    <div>
+      <div class="hero-badge">// PLATEFORME ESPORT SÉNÉGAL</div>
+      <h1 class="hero-title">
+        <div class="line1">MONTE AU</div>
+        <div class="line2">NEXT LEVEL</div>
+      </h1>
+      <p class="hero-subtitle">
+        Rejoins les meilleurs joueurs du Sénégal. Inscris-toi aux tournois, affronte l'élite et remporte des prix réels.
+      </p>
+      <div class="hero-buttons">
+        <a href="#tournois" class="btn-primary">Voir les tournois</a>
+        <a href="#inscription" class="btn-secondary">Créer mon profil</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-number" data-target="320">0</span>
+          <span class="stat-label">Joueurs actifs</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number" data-target="47">0</span>
+          <span class="stat-label">Tournois joués</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number" data-suffix="k XOF" data-target="850">0</span>
+          <span class="stat-label">Prizes distribués</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number" data-target="6">0</span>
+          <span class="stat-label">Jeux supportés</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOURNOIS -->
+  <section id="tournois">
+    <div class="section-header">
+      <span class="section-tag">// tournois actifs</span>
+      <h2 class="section-title">REJOINS LA <span>COMPÉTITION</span></h2>
+    </div>
+    <div class="tournois-grid">
+      {% for t in tournois %}
+      <div class="tournoi-card fade-up" style="--card-accent: var(--neon-cyan);">
+        <div class="card-header">
+          <div class="game-icon">🎮</div>
+          <span class="status-badge {{ 'status-open' if t.statut == 'ouvert' else 'status-soon' }}">
+            {{ 'OUVERT' if t.statut == 'ouvert' else 'BIENTÔT' }}
+          </span>
+        </div>
+        <div class="card-body">
+          <div class="card-game">{{ t.plateforme }} · {{ t.jeu }}</div>
+          <div class="card-title">{{ t.nom | upper }}</div>
+          <div class="card-stats">
+            <div class="cs-item">
+              <span class="cs-label">Prize Pool</span>
+              <span class="cs-value v-prize">{{ "{:,}".format(t.prize_pool) }} XOF</span>
+            </div>
+            <div class="cs-item">
+              <span class="cs-label">Mise</span>
+              <span class="cs-value v-mise">{{ "{:,}".format(t.mise) }} XOF</span>
+            </div>
+            <div class="cs-item">
+              <span class="cs-label">Joueurs</span>
+              <span class="cs-value v-players">{{ inscrits[t.id] }} / {{ t.max_joueurs }}</span>
+            </div>
+            <div class="cs-item">
+              <span class="cs-label">Date</span>
+              <span class="cs-value v-date">{{ t.date_tournoi }} · {{ t.heure }}</span>
+            </div>
+          </div>
+        </div>
+        <div class="card-footer">
+          {% set pct = (inscrits[t.id] / t.max_joueurs * 100) | int %}
+          <div class="progress-bar">
+            <div class="progress-fill" style="width:{{ pct }}%"></div>
+          </div>
+          <span class="progress-label">{{ t.max_joueurs - inscrits[t.id] }} places restantes</span>
+          <button class="btn-rejoindre" onclick="ouvrirInscription({{ t.id }}, '{{ t.nom }}', {{ t.mise }})">
+            Rejoindre →
+          </button>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- CLASSEMENT -->
+  <section id="classement" style="background: rgba(10,15,30,0.4); padding: 100px 5%;">
+    <div class="section-header">
+      <span class="section-tag">// top joueurs 2025</span>
+      <h2 class="section-title">HALL OF <span>FAME</span></h2>
+    </div>
+    <div class="ranking-table">
+      <div class="ranking-header">
+        <div class="rh-cell">Rang</div>
+        <div class="rh-cell">Joueur</div>
+        <div class="rh-cell" style="text-align:center">Victoires</div>
+        <div class="rh-cell" style="text-align:right">Gains</div>
+        <div class="rh-cell" style="text-align:center">Niveau</div>
+      </div>
+      <div class="ranking-row top1">
+        <div class="rank-pos pos-1">01</div>
+        <div>
+          <div class="player-name">IBOU_STRIKER</div>
+          <div class="player-game">FC 26 · eFootball</div>
+        </div>
+        <div class="rank-wins">12 V</div>
+        <div class="rank-earnings">45 500 XOF</div>
+        <div><span class="rank-badge badge-gold">LÉGENDE</span></div>
+      </div>
+      <div class="ranking-row top2">
+        <div class="rank-pos pos-2">02</div>
+        <div>
+          <div class="player-name">DAKAR_KING99</div>
+          <div class="player-game">COD Mobile</div>
+        </div>
+        <div class="rank-wins">9 V</div>
+        <div class="rank-earnings">32 000 XOF</div>
+        <div><span class="rank-badge badge-silver">ELITE</span></div>
+      </div>
+      <div class="ranking-row top3">
+        <div class="rank-pos pos-3">03</div>
+        <div>
+          <div class="player-name">SAMBA_FC</div>
+          <div class="player-game">FC 26 · PS5</div>
+        </div>
+        <div class="rank-wins">8 V</div>
+        <div class="rank-earnings">28 000 XOF</div>
+        <div><span class="rank-badge badge-bronze">PRO</span></div>
+      </div>
+      <div class="ranking-row">
+        <div class="rank-pos pos-other">04</div>
+        <div>
+          <div class="player-name">CHEIKH_GAMES</div>
+          <div class="player-game">Fortnite · Mobile</div>
+        </div>
+        <div class="rank-wins">6 V</div>
+        <div class="rank-earnings">18 500 XOF</div>
+        <div><span class="rank-badge badge-player">JOUEUR</span></div>
+      </div>
+      <div class="ranking-row">
+        <div class="rank-pos pos-other">05</div>
+        <div>
+          <div class="player-name">MODOU_X360</div>
+          <div class="player-game">Xbox · eFootball</div>
+        </div>
+        <div class="rank-wins">5 V</div>
+        <div class="rank-earnings">12 000 XOF</div>
+        <div><span class="rank-badge badge-player">JOUEUR</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REGLES -->
+  <section id="regles">
+    <div class="section-header">
+      <span class="section-tag">// charte de discipline</span>
+      <h2 class="section-title">LES <span>RÈGLES</span></h2>
+    </div>
+    <div class="regles-grid">
+      <div class="regle-card fade-up">
+        <div class="regle-number">01</div>
+        <span class="regle-icon">🎮</span>
+        <div class="regle-title">COMPTE VALIDE REQUIS</div>
+        <p class="regle-text">Chaque joueur doit posséder un compte de jeu actif et valide sur la plateforme correspondante avant de s'inscrire à un tournoi.</p>
+      </div>
+      <div class="regle-card fade-up">
+        <div class="regle-number">02</div>
+        <span class="regle-icon">⏰</span>
+        <div class="regle-title">PONCTUALITÉ OBLIGATOIRE</div>
+        <p class="regle-text">Le respect de l'heure de départ est obligatoire. Tout retard non justifié entraîne un forfait immédiat sans remboursement de la mise.</p>
+      </div>
+      <div class="regle-card fade-up">
+        <div class="regle-number">03</div>
+        <span class="regle-icon">💳</span>
+        <div class="regle-title">PAIEMENT AVANT ENTRÉE</div>
+        <p class="regle-text">L'inscription n'est validée qu'après confirmation du paiement via Wave ou Orange Money. Aucune réservation de place sans paiement.</p>
+      </div>
+      <div class="regle-card fade-up">
+        <div class="regle-number">04</div>
+        <span class="regle-icon">📸</span>
+        <div class="regle-title">PREUVE DE SCORE</div>
+        <p class="regle-text">En cas de litige, une capture d'écran du score final peut être demandée. Le refus de prouver son résultat = forfait automatique.</p>
+      </div>
+      <div class="regle-card fade-up">
+        <div class="regle-number">05</div>
+        <span class="regle-icon">🏆</span>
+        <div class="regle-title">PRIZE POOL DIRECT</div>
+        <p class="regle-text">Le vainqueur reçoit son gain directement via Wave ou Orange Money dans les 24h suivant la fin du tournoi et validation du score.</p>
+      </div>
+      <div class="regle-card fade-up">
+        <div class="regle-number">06</div>
+        <span class="regle-icon">🤝</span>
+        <div class="regle-title">FAIR-PLAY EXIGÉ</div>
+        <p class="regle-text">Tout comportement toxique, triche ou exploitation de bugs entraîne une disqualification immédiate et suspension de la plateforme.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSCRIPTION -->
+  <section id="inscription">
+    <div class="section-header">
+      <span class="section-tag">// créer un compte</span>
+      <h2 class="section-title">REJOINS LA <span>COMMUNAUTÉ</span></h2>
+    </div>
+    <div class="inscription-container">
+      <div class="form-inner">
+        <a href="https://wa.me/221770420825" class="whatsapp-support" target="_blank">
+          <svg class="wa-icon" viewBox="0 0 24 24" fill="none">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" fill="#25d366"/>
+          </svg>
+          <span class="wa-text">Besoin d'aide ? Contacte-nous sur WhatsApp</span>
+        </a>
+
+        <div class="form-group">
+          <label class="form-label">Prénom</label>
+          <input type="text" class="form-input" id="prenom" placeholder="Ex: Ousmane">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Nom</label>
+          <input type="text" class="form-input" id="nom" placeholder="Ex: Diallo">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Numéro de téléphone</label>
+          <input type="tel" class="form-input" id="telephone" placeholder="Ex: 77 XXX XX XX">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Tournoi</label>
+          <select class="form-select" id="tournoi_id">
+            <option value="" disabled selected>-- Sélectionner un tournoi --</option>
+            {% for t in tournois %}
+            <option value="{{ t.id }}">{{ t.nom }} — {{ t.mise }} XOF</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <button class="btn-submit" onclick="handleInscription()">
+          ▶ S'INSCRIRE AU TOURNOI
+        </button>
+
+        <div class="divider-or">OU</div>
+
+        <button class="btn-google" onclick="handleGoogle()">
+          <svg width="18" height="18" viewBox="0 0 18 18">
+            <path d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.875 2.684-6.615z" fill="#4285F4"/>
+            <path d="M9 18c2.43 0 4.467-.806 5.956-2.184l-2.908-2.258c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332C2.438 15.983 5.482 18 9 18z" fill="#34A853"/>
+            <path d="M3.964 10.707c-.18-.54-.282-1.117-.282-1.707s.102-1.167.282-1.707V4.961H.957C.347 6.175 0 7.55 0 9s.348 2.825.957 4.039l3.007-2.332z" fill="#FBBC05"/>
+            <path d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0 5.482 0 2.438 2.017.957 4.961L3.964 7.293C4.672 5.166 6.656 3.58 9 3.58z" fill="#EA4335"/>
+          </svg>
+          Continuer avec Google
+        </button>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- A PROPOS -->
+  <section id="apropos">
+    <div class="section-header">
+      <span class="section-tag">// notre histoire</span>
+      <h2 class="section-title">À <span>PROPOS</span></h2>
+    </div>
+    <div class="about-container">
+      <div class="about-visual">
+        <div class="about-box">
+          <div class="about-corner tl"></div>
+          <div class="about-corner tr"></div>
+          <div class="about-corner bl"></div>
+          <div class="about-corner br"></div>
+        </div>
+      </div>
+      <div class="about-text-content">
+        <h3 class="about-heading">La référence de<br><span>l'esport au Sénégal</span></h3>
+        <p class="about-para">Next Level Gaming est né d'une passion commune pour le jeu compétitif et d'un constat simple : les joueurs sénégalais méritent une plateforme professionnelle à leur image.</p>
+        <p class="about-para">Notre mission est de structurer la scène esport locale, offrir des opportunités concrètes aux joueurs talentueux, et construire une communauté soudée de passionnés.</p>
+        <div class="about-values">
+          <div class="about-value"><div class="value-dot"></div>Tournois hebdomadaires sur 6 jeux différents</div>
+          <div class="about-value"><div class="value-dot"></div>Paiements via Wave & Orange Money</div>
+          <div class="about-value"><div class="value-dot"></div>Communauté de + de 300 joueurs actifs</div>
+          <div class="about-value"><div class="value-dot"></div>Support WhatsApp disponible 7j/7</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <span class="footer-brand-name">NEXT<span>LEVEL</span> GAMING</span>
+        <p class="footer-desc">La première plateforme esport professionnelle dédiée aux joueurs du Sénégal.</p>
+      </div>
+      <div>
+        <div class="footer-col-title">Navigation</div>
+        <ul class="footer-links">
+          <li><a href="#tournois">Tournois actifs</a></li>
+          <li><a href="#classement">Classement</a></li>
+          <li><a href="#regles">Règles & Charte</a></li>
+          <li><a href="#apropos">À Propos</a></li>
+          <li><a href="#inscription">S'inscrire</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Contact</div>
+        <ul class="footer-links">
+          <li><a href="https://wa.me/221770420825" target="_blank">WhatsApp Support</a></li>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">Facebook</a></li>
+          <li><a href="#">Twitter / X</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">&copy; 2025 NEXT LEVEL GAMING — TOUS DROITS RÉSERVÉS · DAKAR, SÉNÉGAL</div>
+  </footer>
+
+  <!-- WHATSAPP FLOAT -->
+  <a href="https://wa.me/221770420825" class="wa-float" target="_blank">
+    <svg viewBox="0 0 24 24" fill="white">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+  </a>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
